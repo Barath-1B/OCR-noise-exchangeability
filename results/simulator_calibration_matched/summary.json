@@ -1,0 +1,430 @@
+{
+  "study": "simulator_calibration",
+  "condition": "handwritten_clinical",
+  "profile_split": "train",
+  "settings": {
+    "target_kind": "matched",
+    "target_definition": "each document's own real OCR CER -- the matched-error experiment",
+    "cer_levels": [
+      "per-document real CER"
+    ],
+    "realizations_per_cell": 20,
+    "probe_realizations": 3,
+    "tolerance": 0.01,
+    "max_iterations": 40,
+    "search": "bisection on damage_rate, scored by mean measured CER over probes",
+    "convergence_basis": "the K EVALUATED realizations, not the probe draws that ended the search. probe_converged records the search's own acceptance; converged -- the flag every downstream stage reads -- requires the evaluated mean CER to be within tolerance of the target.",
+    "cer_definition": "normalize_text on both sides, Levenshtein distance over reference characters -- identical to the benchmark and to step 1"
+  },
+  "counts": {
+    "documents": 62,
+    "cells": 248,
+    "realizations": 4960,
+    "converged": 204,
+    "unmatched": 44
+  },
+  "unmatched_cells": [
+    {
+      "document_id": "AMR_001",
+      "target_cer": 1.0838323353293413,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.9019461077844312,
+      "gap": 0.18188622754491013
+    },
+    {
+      "document_id": "AMR_001",
+      "target_cer": 1.0838323353293413,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.8103293413173652,
+      "gap": 0.2735029940119761
+    },
+    {
+      "document_id": "AMR_001",
+      "target_cer": 1.0838323353293413,
+      "generator": "uniform-naive",
+      "closest_cer": 0.9471556886227545,
+      "gap": 0.13667664670658686
+    },
+    {
+      "document_id": "AMR_001",
+      "target_cer": 1.0838323353293413,
+      "generator": "clustered-naive",
+      "closest_cer": 0.807934131736527,
+      "gap": 0.27589820359281436
+    },
+    {
+      "document_id": "AMR_003",
+      "target_cer": 1.519650655021834,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.893231441048035,
+      "gap": 0.6264192139737991
+    },
+    {
+      "document_id": "AMR_003",
+      "target_cer": 1.519650655021834,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.7921397379912664,
+      "gap": 0.7275109170305677
+    },
+    {
+      "document_id": "AMR_003",
+      "target_cer": 1.519650655021834,
+      "generator": "uniform-naive",
+      "closest_cer": 0.9373362445414847,
+      "gap": 0.5823144104803494
+    },
+    {
+      "document_id": "AMR_003",
+      "target_cer": 1.519650655021834,
+      "generator": "clustered-naive",
+      "closest_cer": 0.8100436681222707,
+      "gap": 0.7096069868995634
+    },
+    {
+      "document_id": "AMR_005",
+      "target_cer": 1.4090909090909092,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.8939393939393939,
+      "gap": 0.5151515151515152
+    },
+    {
+      "document_id": "AMR_005",
+      "target_cer": 1.4090909090909092,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.7772727272727272,
+      "gap": 0.631818181818182
+    },
+    {
+      "document_id": "AMR_005",
+      "target_cer": 1.4090909090909092,
+      "generator": "uniform-naive",
+      "closest_cer": 0.9424242424242424,
+      "gap": 0.4666666666666668
+    },
+    {
+      "document_id": "AMR_005",
+      "target_cer": 1.4090909090909092,
+      "generator": "clustered-naive",
+      "closest_cer": 0.7613636363636364,
+      "gap": 0.6477272727272728
+    },
+    {
+      "document_id": "AMR_007",
+      "target_cer": 1.1794871794871795,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.8942307692307692,
+      "gap": 0.28525641025641035
+    },
+    {
+      "document_id": "AMR_007",
+      "target_cer": 1.1794871794871795,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.7698717948717949,
+      "gap": 0.4096153846153846
+    },
+    {
+      "document_id": "AMR_007",
+      "target_cer": 1.1794871794871795,
+      "generator": "uniform-naive",
+      "closest_cer": 0.9423076923076923,
+      "gap": 0.23717948717948723
+    },
+    {
+      "document_id": "AMR_007",
+      "target_cer": 1.1794871794871795,
+      "generator": "clustered-naive",
+      "closest_cer": 0.764102564102564,
+      "gap": 0.41538461538461546
+    },
+    {
+      "document_id": "AMR_008",
+      "target_cer": 0.9411764705882353,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.8923529411764706,
+      "gap": 0.04882352941176471
+    },
+    {
+      "document_id": "AMR_008",
+      "target_cer": 0.9411764705882353,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.7705882352941177,
+      "gap": 0.1705882352941176
+    },
+    {
+      "document_id": "AMR_008",
+      "target_cer": 0.9411764705882353,
+      "generator": "clustered-naive",
+      "closest_cer": 0.7882352941176471,
+      "gap": 0.15294117647058814
+    },
+    {
+      "document_id": "AMR_014",
+      "target_cer": 0.8024691358024691,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.7906172839506173,
+      "gap": 0.011851851851851891
+    },
+    {
+      "document_id": "AMR_042",
+      "target_cer": 0.8912529550827423,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.7959810874704492,
+      "gap": 0.09527186761229312
+    },
+    {
+      "document_id": "AMR_042",
+      "target_cer": 0.8912529550827423,
+      "generator": "clustered-naive",
+      "closest_cer": 0.8070921985815602,
+      "gap": 0.08416075650118204
+    },
+    {
+      "document_id": "AMR_043",
+      "target_cer": 0.8600583090379009,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.802332361516035,
+      "gap": 0.057725947521865884
+    },
+    {
+      "document_id": "AMR_043",
+      "target_cer": 0.8600583090379009,
+      "generator": "clustered-naive",
+      "closest_cer": 0.8151603498542274,
+      "gap": 0.044897959183673564
+    },
+    {
+      "document_id": "AMR_044",
+      "target_cer": 0.8185053380782918,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.7919928825622776,
+      "gap": 0.02651245551601422
+    },
+    {
+      "document_id": "AMR_044",
+      "target_cer": 0.8185053380782918,
+      "generator": "clustered-naive",
+      "closest_cer": 0.7887900355871886,
+      "gap": 0.029715302491103213
+    },
+    {
+      "document_id": "AMR_046",
+      "target_cer": 0.8338983050847457,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.8047457627118645,
+      "gap": 0.02915254237288123
+    },
+    {
+      "document_id": "AMR_046",
+      "target_cer": 0.8338983050847457,
+      "generator": "clustered-naive",
+      "closest_cer": 0.7969491525423729,
+      "gap": 0.036949152542372854
+    },
+    {
+      "document_id": "AMR_056",
+      "target_cer": 0.92,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.901,
+      "gap": 0.019000000000000017
+    },
+    {
+      "document_id": "AMR_056",
+      "target_cer": 0.92,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.8029999999999999,
+      "gap": 0.1170000000000001
+    },
+    {
+      "document_id": "AMR_056",
+      "target_cer": 0.92,
+      "generator": "clustered-naive",
+      "closest_cer": 0.799,
+      "gap": 0.121
+    },
+    {
+      "document_id": "AMR_058",
+      "target_cer": 0.9201030927835051,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.8938144329896908,
+      "gap": 0.02628865979381434
+    },
+    {
+      "document_id": "AMR_058",
+      "target_cer": 0.9201030927835051,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.8087628865979382,
+      "gap": 0.11134020618556695
+    },
+    {
+      "document_id": "AMR_058",
+      "target_cer": 0.9201030927835051,
+      "generator": "clustered-naive",
+      "closest_cer": 0.7926546391752577,
+      "gap": 0.12744845360824741
+    },
+    {
+      "document_id": "AMR_059",
+      "target_cer": 0.8507795100222717,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.8028953229398663,
+      "gap": 0.04788418708240538
+    },
+    {
+      "document_id": "AMR_059",
+      "target_cer": 0.8507795100222717,
+      "generator": "clustered-naive",
+      "closest_cer": 0.8033407572383073,
+      "gap": 0.047438752783964366
+    },
+    {
+      "document_id": "AMR_060",
+      "target_cer": 1.0040160642570282,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.9092369477911646,
+      "gap": 0.09477911646586357
+    },
+    {
+      "document_id": "AMR_060",
+      "target_cer": 1.0040160642570282,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.806425702811245,
+      "gap": 0.19759036144578312
+    },
+    {
+      "document_id": "AMR_060",
+      "target_cer": 1.0040160642570282,
+      "generator": "uniform-naive",
+      "closest_cer": 0.9552208835341366,
+      "gap": 0.048795180722891573
+    },
+    {
+      "document_id": "AMR_060",
+      "target_cer": 1.0040160642570282,
+      "generator": "clustered-naive",
+      "closest_cer": 0.786144578313253,
+      "gap": 0.21787148594377514
+    },
+    {
+      "document_id": "AMR_061",
+      "target_cer": 1.0293159609120521,
+      "generator": "uniform-fitted",
+      "closest_cer": 0.8866449511400651,
+      "gap": 0.142671009771987
+    },
+    {
+      "document_id": "AMR_061",
+      "target_cer": 1.0293159609120521,
+      "generator": "clustered-fitted",
+      "closest_cer": 0.798371335504886,
+      "gap": 0.2309446254071661
+    },
+    {
+      "document_id": "AMR_061",
+      "target_cer": 1.0293159609120521,
+      "generator": "uniform-naive",
+      "closest_cer": 0.9314332247557002,
+      "gap": 0.0978827361563519
+    },
+    {
+      "document_id": "AMR_061",
+      "target_cer": 1.0293159609120521,
+      "generator": "clustered-naive",
+      "closest_cer": 0.7956026058631922,
+      "gap": 0.23371335504885993
+    }
+  ],
+  "by_level": {
+    "uniform-fitted@matched": {
+      "documents": 62,
+      "converged": 53,
+      "unmatched": [
+        "AMR_001",
+        "AMR_003",
+        "AMR_005",
+        "AMR_007",
+        "AMR_008",
+        "AMR_056",
+        "AMR_058",
+        "AMR_060",
+        "AMR_061"
+      ],
+      "accepted_by_probe_but_missed_on_evaluation": [],
+      "mean_damage_rate": 0.5788337953629032,
+      "mean_realized_cer": 0.6247847412950838,
+      "mean_naive_cer": 0.6797297160367808,
+      "naive_shortfall": -0.024157168582561388,
+      "calibrated_shortfall": 0.030787806159135553
+    },
+    "clustered-fitted@matched": {
+      "documents": 62,
+      "converged": 47,
+      "unmatched": [
+        "AMR_001",
+        "AMR_003",
+        "AMR_005",
+        "AMR_007",
+        "AMR_008",
+        "AMR_014",
+        "AMR_042",
+        "AMR_043",
+        "AMR_044",
+        "AMR_046",
+        "AMR_056",
+        "AMR_058",
+        "AMR_059",
+        "AMR_060",
+        "AMR_061"
+      ],
+      "accepted_by_probe_but_missed_on_evaluation": [],
+      "mean_damage_rate": 0.5797788558467742,
+      "mean_realized_cer": 0.604565531541718,
+      "mean_naive_cer": 0.6538811461368116,
+      "naive_shortfall": 0.0016914013174076988,
+      "calibrated_shortfall": 0.051007015912501306
+    },
+    "uniform-naive@matched": {
+      "documents": 62,
+      "converged": 56,
+      "unmatched": [
+        "AMR_001",
+        "AMR_003",
+        "AMR_005",
+        "AMR_007",
+        "AMR_060",
+        "AMR_061"
+      ],
+      "accepted_by_probe_but_missed_on_evaluation": [],
+      "mean_damage_rate": 0.6019405241935484,
+      "mean_realized_cer": 0.629849150812329,
+      "mean_naive_cer": 0.6632066732257,
+      "naive_shortfall": -0.007634125771480603,
+      "calibrated_shortfall": 0.02572339664189042
+    },
+    "clustered-naive@matched": {
+      "documents": 62,
+      "converged": 48,
+      "unmatched": [
+        "AMR_001",
+        "AMR_003",
+        "AMR_005",
+        "AMR_007",
+        "AMR_008",
+        "AMR_042",
+        "AMR_043",
+        "AMR_044",
+        "AMR_046",
+        "AMR_056",
+        "AMR_058",
+        "AMR_059",
+        "AMR_060",
+        "AMR_061"
+      ],
+      "accepted_by_probe_but_missed_on_evaluation": [],
+      "mean_damage_rate": 0.6052797379032258,
+      "mean_realized_cer": 0.6049150873092787,
+      "mean_naive_cer": 0.6276130308434786,
+      "naive_shortfall": 0.027959516610740677,
+      "calibrated_shortfall": 0.0506574601449407
+    }
+  }
+}

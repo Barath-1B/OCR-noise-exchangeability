@@ -1,0 +1,133 @@
+{
+  "_read_this_first": "Paired comparisons hold the document set fixed and resample clusters once for both arms, so they isolate the engine. Unpaired comparisons span different corpora that differ in modality, engine and content at once; they are descriptive and no single cause may be read from them.",
+  "bootstrap_seed": 20260906,
+  "bootstrap_samples": 10000,
+  "comparisons": {
+    "trocr_minus_tesseract_handwritten": {
+      "question": "On the same handwritten records, how much does TrOCR improve on the printed-engine floor?",
+      "cer": {
+        "design": "paired (same documents, shared cluster resample)",
+        "documents": 62,
+        "clusters": 15,
+        "left": 0.5551623910021484,
+        "right": 0.6717553393150512,
+        "difference": -0.11659294831290279,
+        "ci95": [
+          -0.18214350942929666,
+          -0.04325711241663539
+        ],
+        "excludes_zero": true
+      },
+      "wer": {
+        "design": "paired (same documents, shared cluster resample)",
+        "documents": 62,
+        "clusters": 15,
+        "left": 0.7799265951439864,
+        "right": 1.0108695652173914,
+        "difference": -0.23094297007340492,
+        "ci95": [
+          -0.32130382335435986,
+          -0.1302683680289287
+        ],
+        "excludes_zero": true
+      },
+      "entity_retention": {
+        "design": "paired (same documents, shared cluster resample)",
+        "documents": 62,
+        "clusters": 15,
+        "left": 0.11303247574862928,
+        "right": 0.043863348797975536,
+        "difference": 0.06916912695065375,
+        "ci95": [
+          0.041939040785268014,
+          0.09444960170078626
+        ],
+        "excludes_zero": true
+      }
+    },
+    "handwritten_minus_printed_synthetic": {
+      "question": "How much worse is real handwriting than clean synthetic print?",
+      "cer": {
+        "design": "unpaired (different corpora, independent resamples) -- descriptive only",
+        "left_documents": 62,
+        "right_documents": 56,
+        "left": 0.5551623910021484,
+        "right": 0.08945335907850056,
+        "difference": 0.4657090319236478,
+        "ci95": [
+          0.391535689385448,
+          0.5524516946897833
+        ],
+        "excludes_zero": true
+      },
+      "wer": {
+        "design": "unpaired (different corpora, independent resamples) -- descriptive only",
+        "left_documents": 62,
+        "right_documents": 56,
+        "left": 0.7799265951439864,
+        "right": 0.11643740447408643,
+        "difference": 0.6634891906699,
+        "ci95": [
+          0.5895935170893419,
+          0.7472174932398588
+        ],
+        "excludes_zero": true
+      },
+      "entity_retention": {
+        "design": "unpaired (different corpora, independent resamples) -- descriptive only",
+        "left_documents": 62,
+        "right_documents": 56,
+        "left": 0.11303247574862928,
+        "right": 0.6265060240963856,
+        "difference": -0.5134735483477563,
+        "ci95": [
+          -0.577944093318148,
+          -0.44979543938695427
+        ],
+        "excludes_zero": true
+      }
+    },
+    "printed_real_minus_printed_synthetic": {
+      "question": "How much worse are real noisy scans than clean synthetic print, same engine?",
+      "cer": {
+        "design": "unpaired (different corpora, independent resamples) -- descriptive only",
+        "left_documents": 50,
+        "right_documents": 56,
+        "left": 0.36605122096486004,
+        "right": 0.08945335907850056,
+        "difference": 0.2765978618863595,
+        "ci95": [
+          0.2210269315698874,
+          0.3339211583714752
+        ],
+        "excludes_zero": true
+      },
+      "wer": {
+        "design": "unpaired (different corpora, independent resamples) -- descriptive only",
+        "left_documents": 50,
+        "right_documents": 56,
+        "left": 0.5789594315837726,
+        "right": 0.11643740447408643,
+        "difference": 0.46252202710968615,
+        "ci95": [
+          0.40122759230587723,
+          0.5230584855396331
+        ],
+        "excludes_zero": true
+      },
+      "entity_retention": {
+        "design": "unpaired (different corpora, independent resamples) -- descriptive only",
+        "left_documents": 50,
+        "right_documents": 56,
+        "left": 0.18971631205673758,
+        "right": 0.6265060240963856,
+        "difference": -0.436789712039648,
+        "ci95": [
+          -0.5049574345238426,
+          -0.3675537951096265
+        ],
+        "excludes_zero": true
+      }
+    }
+  }
+}

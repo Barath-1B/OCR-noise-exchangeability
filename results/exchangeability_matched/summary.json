@@ -1,0 +1,410 @@
+{
+  "study": "exchangeability",
+  "endpoint": "entity-extraction retention, simulated minus real",
+  "design": {
+    "kind": "matched",
+    "is_matched_comparison": true,
+    "warning": null
+  },
+  "method": {
+    "interval": "10000 resamples of contributors, PAIRED -- one cluster draw evaluates both arms so shared corpus variance cancels",
+    "clusters": "contributor (15); documents of a drawn contributor move together",
+    "realizations": "averaged within document before resampling; replicates of one generator draw, not independent documents",
+    "unmatched_cells": "excluded",
+    "unmatched_rows_excluded": 1760,
+    "document_set": "intersection of documents eligible in every generator arm",
+    "documents_eligible_per_arm": {
+      "uniform-fitted@-1.00/all": 53,
+      "uniform-fitted@-1.00/medication": 53,
+      "clustered-fitted@-1.00/all": 47,
+      "clustered-fitted@-1.00/medication": 47,
+      "uniform-naive@-1.00/all": 56,
+      "uniform-naive@-1.00/medication": 56,
+      "clustered-naive@-1.00/all": 48,
+      "clustered-naive@-1.00/medication": 48
+    },
+    "documents_common_per_level": {
+      "-1.00/all": 47,
+      "-1.00/medication": 47
+    },
+    "ablation_status": "PARTIAL. The two arms differ in damage PLACEMENT (isolated versus clustered) while both carry the operation mix fitted from real OCR. The full 2x2 of the build plan -- CER only, CER+mix, CER+runs, CER+both -- additionally needs arms carrying a naive, substitution-dominant mix, which are not built. What is reported here isolates clustering, not the operation mix.",
+    "causal_status": "generator ablation, not causal mediation; the arms differ by construction in more than the named property"
+  },
+  "central_table": {
+    "clustered-fitted/all": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.1580246913580247,
+        "simulated_retention": 0.07641975308641975,
+        "gap": -0.08160493827160493,
+        "ci95": [
+          -0.1352168175115938,
+          -0.03433814018493232
+        ],
+        "excludes_zero": true,
+        "documents": 47,
+        "clusters": 15
+      }
+    ],
+    "clustered-fitted/train": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.14986187845303867,
+        "simulated_retention": 0.06723066298342541,
+        "gap": -0.08263121546961326,
+        "ci95": [
+          -0.1314600109203935,
+          -0.030745572303634602
+        ],
+        "excludes_zero": true,
+        "documents": 29,
+        "clusters": 10
+      }
+    ],
+    "clustered-fitted/held_out": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.17006109979633402,
+        "simulated_retention": 0.089969450101833,
+        "gap": -0.08009164969450101,
+        "ci95": [
+          -0.19522727272727275,
+          0.004124365482233501
+        ],
+        "excludes_zero": false,
+        "documents": 18,
+        "clusters": 5
+      }
+    ],
+    "clustered-naive/all": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.1580246913580247,
+        "simulated_retention": 0.07691358024691358,
+        "gap": -0.0811111111111111,
+        "ci95": [
+          -0.13406970638057597,
+          -0.03328059542288576
+        ],
+        "excludes_zero": true,
+        "documents": 47,
+        "clusters": 15
+      }
+    ],
+    "clustered-naive/train": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.14986187845303867,
+        "simulated_retention": 0.06868093922651934,
+        "gap": -0.08118093922651932,
+        "ci95": [
+          -0.13000850176386272,
+          -0.02778436175243279
+        ],
+        "excludes_zero": true,
+        "documents": 29,
+        "clusters": 10
+      }
+    ],
+    "clustered-naive/held_out": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.17006109979633402,
+        "simulated_retention": 0.08905295315682281,
+        "gap": -0.08100814663951121,
+        "ci95": [
+          -0.19517045454545456,
+          0.0016837481698389403
+        ],
+        "excludes_zero": false,
+        "documents": 18,
+        "clusters": 5
+      }
+    ],
+    "uniform-fitted/all": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.1580246913580247,
+        "simulated_retention": 0.06477366255144033,
+        "gap": -0.09325102880658435,
+        "ci95": [
+          -0.15017334543777602,
+          -0.0422685175694661
+        ],
+        "excludes_zero": true,
+        "documents": 47,
+        "clusters": 15
+      }
+    ],
+    "uniform-fitted/train": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.14986187845303867,
+        "simulated_retention": 0.05535220994475139,
+        "gap": -0.09450966850828728,
+        "ci95": [
+          -0.14851409515117067,
+          -0.03461291442089085
+        ],
+        "excludes_zero": true,
+        "documents": 29,
+        "clusters": 10
+      }
+    ],
+    "uniform-fitted/held_out": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.17006109979633402,
+        "simulated_retention": 0.07866598778004073,
+        "gap": -0.09139511201629329,
+        "ci95": [
+          -0.20903409090909092,
+          -0.006955252918287941
+        ],
+        "excludes_zero": true,
+        "documents": 18,
+        "clusters": 5
+      }
+    ],
+    "uniform-naive/all": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.1580246913580247,
+        "simulated_retention": 0.06539094650205761,
+        "gap": -0.09263374485596708,
+        "ci95": [
+          -0.15262428365930983,
+          -0.03909243151763225
+        ],
+        "excludes_zero": true,
+        "documents": 47,
+        "clusters": 15
+      }
+    ],
+    "uniform-naive/train": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.14986187845303867,
+        "simulated_retention": 0.059357734806629835,
+        "gap": -0.09050414364640882,
+        "ci95": [
+          -0.1442899128775725,
+          -0.032911126678906166
+        ],
+        "excludes_zero": true,
+        "documents": 29,
+        "clusters": 10
+      }
+    ],
+    "uniform-naive/held_out": [
+      {
+        "target_cer": -1.0,
+        "real_retention": 0.17006109979633402,
+        "simulated_retention": 0.07428716904276984,
+        "gap": -0.09577393075356418,
+        "ci95": [
+          -0.21544117647058825,
+          -0.008219844357976652
+        ],
+        "excludes_zero": true,
+        "documents": 18,
+        "clusters": 5
+      }
+    ]
+  },
+  "crossover": {
+    "clustered-fitted/all": {
+      "gaps_by_level": {
+        "-1.00": -0.08160493827160493
+      },
+      "signs": {
+        "-1.00": -1
+      },
+      "sign_changes": false,
+      "levels_excluding_zero": [
+        "-1.00"
+      ],
+      "crossover_supported": false,
+      "crossover_interpretable": true,
+      "sign_change_note": null
+    },
+    "clustered-fitted/held_out": {
+      "gaps_by_level": {
+        "-1.00": -0.08009164969450101
+      },
+      "signs": {
+        "-1.00": -1
+      },
+      "sign_changes": false,
+      "levels_excluding_zero": [],
+      "crossover_supported": false,
+      "crossover_interpretable": true,
+      "sign_change_note": null
+    },
+    "clustered-naive/all": {
+      "gaps_by_level": {
+        "-1.00": -0.0811111111111111
+      },
+      "signs": {
+        "-1.00": -1
+      },
+      "sign_changes": false,
+      "levels_excluding_zero": [
+        "-1.00"
+      ],
+      "crossover_supported": false,
+      "crossover_interpretable": true,
+      "sign_change_note": null
+    },
+    "clustered-naive/held_out": {
+      "gaps_by_level": {
+        "-1.00": -0.08100814663951121
+      },
+      "signs": {
+        "-1.00": -1
+      },
+      "sign_changes": false,
+      "levels_excluding_zero": [],
+      "crossover_supported": false,
+      "crossover_interpretable": true,
+      "sign_change_note": null
+    },
+    "uniform-fitted/all": {
+      "gaps_by_level": {
+        "-1.00": -0.09325102880658435
+      },
+      "signs": {
+        "-1.00": -1
+      },
+      "sign_changes": false,
+      "levels_excluding_zero": [
+        "-1.00"
+      ],
+      "crossover_supported": false,
+      "crossover_interpretable": true,
+      "sign_change_note": null
+    },
+    "uniform-fitted/held_out": {
+      "gaps_by_level": {
+        "-1.00": -0.09139511201629329
+      },
+      "signs": {
+        "-1.00": -1
+      },
+      "sign_changes": false,
+      "levels_excluding_zero": [
+        "-1.00"
+      ],
+      "crossover_supported": false,
+      "crossover_interpretable": true,
+      "sign_change_note": null
+    },
+    "uniform-naive/all": {
+      "gaps_by_level": {
+        "-1.00": -0.09263374485596708
+      },
+      "signs": {
+        "-1.00": -1
+      },
+      "sign_changes": false,
+      "levels_excluding_zero": [
+        "-1.00"
+      ],
+      "crossover_supported": false,
+      "crossover_interpretable": true,
+      "sign_change_note": null
+    },
+    "uniform-naive/held_out": {
+      "gaps_by_level": {
+        "-1.00": -0.09577393075356418
+      },
+      "signs": {
+        "-1.00": -1
+      },
+      "sign_changes": false,
+      "levels_excluding_zero": [
+        "-1.00"
+      ],
+      "crossover_supported": false,
+      "crossover_interpretable": true,
+      "sign_change_note": null
+    }
+  },
+  "ablation": {
+    "all@-1.00": {
+      "clustered-fitted": {
+        "gap": -0.08160493827160493,
+        "ci95": [
+          -0.1352168175115938,
+          -0.03433814018493232
+        ]
+      },
+      "clustered-naive": {
+        "gap": -0.0811111111111111,
+        "ci95": [
+          -0.13406970638057597,
+          -0.03328059542288576
+        ]
+      },
+      "uniform-fitted": {
+        "gap": -0.09325102880658435,
+        "ci95": [
+          -0.15017334543777602,
+          -0.0422685175694661
+        ]
+      },
+      "uniform-naive": {
+        "gap": -0.09263374485596708,
+        "ci95": [
+          -0.15262428365930983,
+          -0.03909243151763225
+        ]
+      },
+      "narrowest_gap": "clustered-naive"
+    },
+    "held_out@-1.00": {
+      "clustered-fitted": {
+        "gap": -0.08009164969450101,
+        "ci95": [
+          -0.19522727272727275,
+          0.004124365482233501
+        ]
+      },
+      "clustered-naive": {
+        "gap": -0.08100814663951121,
+        "ci95": [
+          -0.19517045454545456,
+          0.0016837481698389403
+        ]
+      },
+      "uniform-fitted": {
+        "gap": -0.09139511201629329,
+        "ci95": [
+          -0.20903409090909092,
+          -0.006955252918287941
+        ]
+      },
+      "uniform-naive": {
+        "gap": -0.09577393075356418,
+        "ci95": [
+          -0.21544117647058825,
+          -0.008219844357976652
+        ]
+      },
+      "narrowest_gap": "clustered-fitted"
+    }
+  },
+  "counts": {
+    "gap_rows": 72,
+    "generators": [
+      "clustered-fitted",
+      "clustered-naive",
+      "uniform-fitted",
+      "uniform-naive"
+    ],
+    "levels": [
+      -1.0
+    ],
+    "documents_real": 62
+  }
+}

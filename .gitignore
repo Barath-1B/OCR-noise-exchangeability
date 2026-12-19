@@ -1,0 +1,36 @@
+# Track only the study's code, settings and numeric tables.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/src/
+!/scripts/
+!/posthoc_analyses/
+!/configs/
+!/splits/
+!/results/
+!/tests/
+
+# Hidden files and folders, and notes, at any depth
+.*
+!/.gitignore
+*.md
+!/README.md
+!/results/replication/DECISION_RULE.md
+!/results/diagnostics/DIAGNOSTIC_RULES.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Files that contain dataset or OCR text
+results/**/per_document.csv
+results/**/realizations.csv
+results/**/*checkpoint.json
+posthoc_analyses/output/
+posthoc_analyses/gold/documents/
+*.safetensors
+*.pt
+*.bin

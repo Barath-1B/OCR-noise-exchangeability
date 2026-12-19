@@ -1,0 +1,8 @@
+Engine,Corpus,Extractor,Docs,Median CER,Real,Simulated,Gap,95% CI,Verdict,Note
+TrOCR,AMR handwritten,d4data,47,0.66,0.1580,0.0648–0.0769,−0.0933 to −0.0811,"(−0.1526, −0.0333)",HOLDS,
+TrOCR,AMR handwritten,samrawal,47,0.66,0.1261,0.0103–0.0203,−0.1158 to −0.1058,"(−0.1833, −0.0525)",HOLDS,"b: Direction only: its entity spans are long (median 12 characters) and it returns no entities on 32–41% of simulated texts, so the gap size is not comparable with d4data's."
+Tesseract,AMR handwritten,d4data,41,0.72,0.0598,0.0439–0.0558,−0.0159 to −0.0040,"(−0.0395, +0.0176)",VANISHES,
+"Tesseract, ≥4 chars",AMR handwritten,d4data,41,0.72,0.0276,0.0007–0.0014,−0.0269 to −0.0262,"(−0.0516, −0.0061)",diagnostic,"a: Pre-registered secondary diagnostic, not a verdict: entities of at least four characters only; the all-length null reflects opposite-signed 1–3 and ≥4 character strata."
+Tesseract,ClinOCR poor print,d4data,44,0.36,0.3136,0.1185–0.1781,−0.1951 to −0.1355,"(−0.2417, −0.0978)",HOLDS,
+Tesseract,ClinOCR handwriting font,d4data,56,0.55,0.1163,0.0457–0.0665,−0.0706 to −0.0498,"(−0.1174, −0.0167)",HOLDS,
+Tesseract,ClinOCR normal print,d4data,56,0.08,0.6357,0.2595–0.3598,−0.3761 to −0.2759,"(−0.4337, −0.1994)",HOLDS,"c: Real Tesseract keeps 98.2% of reference words when word order is ignored (simulators 56.5–72.9%; post hoc check), so much of its CER is reading-order error."

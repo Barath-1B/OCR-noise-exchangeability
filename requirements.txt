@@ -1,0 +1,15 @@
+# Python 3.12.10. The paper's results used the CPU build of torch.
+torch==2.13.0
+torchvision==0.28.0
+transformers==4.44.2
+tokenizers==0.19.1
+sentencepiece==0.2.1
+huggingface_hub==0.36.2
+numpy==2.5.1
+pandas==3.0.3
+pyarrow==21.0.0
+scipy==1.18.0
+Levenshtein==0.27.3
+jiwer==4.0.0
+Pillow==12.3.0
+pytest==9.1.1

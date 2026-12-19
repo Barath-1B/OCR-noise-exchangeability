@@ -1,0 +1,94 @@
+{
+  "_read_this_first": "One engine, one corpus, three renderings of the same 56 documents with byte-identical transcripts, so image condition is the only variable and the differences are paired. ClinOCR's handwriting subset is rendered with handwriting FONTS, not written by a person: it is a controlled proxy for handwriting-like imagery and is not evidence about real handwriting.",
+  "engine": "tesseract v5.5.0.20241111",
+  "psm": 6,
+  "dataset_repository": "ClinOCR-Bench/ClinOCR-Bench",
+  "dataset_revision": "cb7c0c48a4f3d1c9054fb6548ccef84768983472",
+  "bootstrap_seed": 20260906,
+  "bootstrap_samples": 10000,
+  "paired_documents": 56,
+  "conditions": {
+    "clinocr_normal": {
+      "documents": 56,
+      "corpus_cer": 0.08945335907850056,
+      "corpus_wer": 0.11643740447408643,
+      "median_document_cer": 0.08110676271530193,
+      "median_document_wer": 0.1066017316017316,
+      "total_elapsed_seconds": 116.37459239998134
+    },
+    "clinocr_handwriting": {
+      "documents": 56,
+      "corpus_cer": 0.5257451672326164,
+      "corpus_wer": 0.7316937612894262,
+      "median_document_cer": 0.5506577631052421,
+      "median_document_wer": 0.7886108573665667,
+      "total_elapsed_seconds": 99.23357329996361
+    },
+    "clinocr_poor": {
+      "documents": 56,
+      "corpus_cer": 0.4522604700712431,
+      "corpus_wer": 0.6185216062248159,
+      "median_document_cer": 0.36411709360674016,
+      "median_document_wer": 0.6746517057007304,
+      "total_elapsed_seconds": 91.89937830001872
+    }
+  },
+  "paired_differences": {
+    "handwriting_minus_normal": {
+      "cer": {
+        "design": "paired (identical documents and transcripts, template-clustered)",
+        "documents": 56,
+        "templates": 8,
+        "left": 0.5257451672326164,
+        "right": 0.08945335907850056,
+        "difference": 0.4362918081541159,
+        "ci95": [
+          0.33756201942295483,
+          0.515268833711979
+        ],
+        "excludes_zero": true
+      },
+      "wer": {
+        "design": "paired (identical documents and transcripts, template-clustered)",
+        "documents": 56,
+        "templates": 8,
+        "left": 0.7316937612894262,
+        "right": 0.11643740447408643,
+        "difference": 0.6152563568153397,
+        "ci95": [
+          0.48529310463594405,
+          0.7018709431080564
+        ],
+        "excludes_zero": true
+      }
+    },
+    "poor_minus_normal": {
+      "cer": {
+        "design": "paired (identical documents and transcripts, template-clustered)",
+        "documents": 56,
+        "templates": 8,
+        "left": 0.4522604700712431,
+        "right": 0.08945335907850056,
+        "difference": 0.36280711099274254,
+        "ci95": [
+          0.2661633928707104,
+          0.4688615148888127
+        ],
+        "excludes_zero": true
+      },
+      "wer": {
+        "design": "paired (identical documents and transcripts, template-clustered)",
+        "documents": 56,
+        "templates": 8,
+        "left": 0.6185216062248159,
+        "right": 0.11643740447408643,
+        "difference": 0.5020842017507294,
+        "ci95": [
+          0.41795744680851066,
+          0.579315971986129
+        ],
+        "excludes_zero": true
+      }
+    }
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "_read_this_first": "These are entity-survival measurements, not NER accuracy. The target is the entity set the SAME extractor recovers from the true transcript, so the only variable is OCR input degradation. Nothing here is evidence about NER quality, clinical correctness, or patient safety. corpus_retention is strict exact-string survival and is the conservative figure; corpus_retention_partial credits boundary-shifted matches and is an upper bound. Report the pair, never one alone. The hallucination quantity is unrelated_spurious -- hypothesis entities sharing no substring with any reference entity -- NOT the raw spurious count, which includes boundary artifacts of entity normalization.",
+  "study": "real OCR to clinical entity propagation",
+  "bootstrap_seed": 20260906,
+  "bootstrap_samples": 10000,
+  "bootstrap_unit": "cluster (contributor / template) with document fallback",
+  "extractors": {
+    "dictionary": "SNOMED dictionary lookup, coupled to this project's lexicon",
+    "transformer": "d4data/biomedical-ner-all"
+  },
+  "scopes": {
+    "all": "every entity the extractor emits",
+    "medication": "entities whose label is in MEDICATION_LABELS"
+  },
+  "elapsed_seconds": 269.66129270000965,
+  "conditions": {
+    "clinocr_normal": {
+      "transformer": {
+        "all": {
+          "documents": 56,
+          "documents_with_reference_entities": 56,
+          "reference_entities": 2407,
+          "hypothesis_entities": 2416,
+          "retained": 1508,
+          "lost": 899,
+          "spurious": 908,
+          "partial": 322,
+          "unrelated_spurious": 586,
+          "retained_partial": 1830,
+          "corpus_retention": {
+            "point": 0.6265060240963856,
+            "ci95": [
+              0.5957284525397879,
+              0.6567974508350599
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_retention_partial": {
+            "point": 0.7602825093477358,
+            "ci95": [
+              0.7303419707908656,
+              0.7886265761428255
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_precision": {
+            "point": 0.6241721854304636,
+            "ci95": [
+              0.5943525004702658,
+              0.6524655687320595
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_spurious_share": {
+            "point": 0.3758278145695364,
+            "ci95": [
+              0.34753443126794054,
+              0.4056474995297342
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_unrelated_spurious_share": {
+            "point": 0.24254966887417218,
+            "ci95": [
+              0.2167446177730393,
+              0.27045693196207415
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "median_document_retention": 0.6220238095238095
+        },
+        "medication": {
+          "documents": 56,
+          "documents_with_reference_entities": 24,
+          "reference_entities": 91,
+          "hypothesis_entities": 108,
+          "retained": 40,
+          "lost": 51,
+          "spurious": 68,
+          "partial": 24,
+          "unrelated_spurious": 44,
+          "retained_partial": 64,
+          "corpus_retention": {
+            "point": 0.43956043956043955,
+            "ci95": [
+              0.3,
+              0.5818181818181818
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_retention_partial": {
+            "point": 0.7032967032967034,
+            "ci95": [
+              0.5901598360655738,
+              0.8064607771260995
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_precision": {
+            "point": 0.37037037037037035,
+            "ci95": [
+              0.23863636363636365,
+              0.5111174242424241
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_spurious_share": {
+            "point": 0.6296296296296297,
+            "ci95": [
+              0.48888257575757577,
+              0.7613636363636364
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_unrelated_spurious_share": {
+            "point": 0.4074074074074074,
+            "ci95": [
+              0.2926829268292683,
+              0.5294117647058824
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "median_document_retention": 0.5902777777777778
+        }
+      }
+    },
+    "clinocr_handwriting": {
+      "transformer": {
+        "all": {
+          "documents": 56,
+          "documents_with_reference_entities": 56,
+          "reference_entities": 2407,
+          "hypothesis_entities": 3076,
+          "retained": 284,
+          "lost": 2123,
+          "spurious": 2792,
+          "partial": 133,
+          "unrelated_spurious": 2659,
+          "retained_partial": 417,
+          "corpus_retention": {
+            "point": 0.11798919817199834,
+            "ci95": [
+              0.09225943323155042,
+              0.14847291479423633
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_retention_partial": {
+            "point": 0.17324470294972996,
+            "ci95": [
+              0.14214118421105018,
+              0.21010416824319758
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_precision": {
+            "point": 0.09232769830949285,
+            "ci95": [
+              0.0721820724356939,
+              0.1167760566073819
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_spurious_share": {
+            "point": 0.9076723016905072,
+            "ci95": [
+              0.8832239433926181,
+              0.927817927564306
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_unrelated_spurious_share": {
+            "point": 0.8644343302990898,
+            "ci95": [
+              0.8341783020424794,
+              0.8894413652060777
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "median_document_retention": 0.09090909090909091
+        },
+        "medication": {
+          "documents": 56,
+          "documents_with_reference_entities": 24,
+          "reference_entities": 91,
+          "hypothesis_entities": 22,
+          "retained": 2,
+          "lost": 89,
+          "spurious": 20,
+          "partial": 3,
+          "unrelated_spurious": 17,
+          "retained_partial": 5,
+          "corpus_retention": {
+            "point": 0.02197802197802198,
+            "ci95": [
+              0.0,
+              0.05217391304347826
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_retention_partial": {
+            "point": 0.054945054945054944,
+            "ci95": [
+              0.010526315789473684,
+              0.10975609756097561
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_precision": {
+            "point": 0.09090909090909091,
+            "ci95": [
+              0.0,
+              0.2
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_spurious_share": {
+            "point": 0.9090909090909091,
+            "ci95": [
+              0.8,
+              1.0
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_unrelated_spurious_share": {
+            "point": 0.7727272727272727,
+            "ci95": [
+              0.5714285714285714,
+              0.9545454545454546
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "median_document_retention": 0.0
+        }
+      }
+    },
+    "clinocr_poor": {
+      "transformer": {
+        "all": {
+          "documents": 56,
+          "documents_with_reference_entities": 56,
+          "reference_entities": 2407,
+          "hypothesis_entities": 2510,
+          "retained": 650,
+          "lost": 1757,
+          "spurious": 1860,
+          "partial": 209,
+          "unrelated_spurious": 1651,
+          "retained_partial": 859,
+          "corpus_retention": {
+            "point": 0.2700457000415455,
+            "ci95": [
+              0.20051672789504668,
+              0.3412346497906373
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_retention_partial": {
+            "point": 0.3568757789779809,
+            "ci95": [
+              0.2731219678514853,
+              0.4410118945169466
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_precision": {
+            "point": 0.2589641434262948,
+            "ci95": [
+              0.18815154013384777,
+              0.34043669904617
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_spurious_share": {
+            "point": 0.7410358565737052,
+            "ci95": [
+              0.65956330095383,
+              0.8118484598661522
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_unrelated_spurious_share": {
+            "point": 0.6577689243027889,
+            "ci95": [
+              0.5607080419580419,
+              0.7445139226044649
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "median_document_retention": 0.24170872386445563
+        },
+        "medication": {
+          "documents": 56,
+          "documents_with_reference_entities": 24,
+          "reference_entities": 91,
+          "hypothesis_entities": 60,
+          "retained": 18,
+          "lost": 73,
+          "spurious": 42,
+          "partial": 8,
+          "unrelated_spurious": 34,
+          "retained_partial": 26,
+          "corpus_retention": {
+            "point": 0.1978021978021978,
+            "ci95": [
+              0.0782608695652174,
+              0.34782608695652173
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_retention_partial": {
+            "point": 0.2857142857142857,
+            "ci95": [
+              0.13391369047619048,
+              0.45569620253164556
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_precision": {
+            "point": 0.3,
+            "ci95": [
+              0.13114754098360656,
+              0.5
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_spurious_share": {
+            "point": 0.7,
+            "ci95": [
+              0.5,
+              0.8688524590163934
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "corpus_unrelated_spurious_share": {
+            "point": 0.5666666666666667,
+            "ci95": [
+              0.3793103448275862,
+              0.7575879765395892
+            ],
+            "clusters": 56,
+            "bootstrap_draws": 10000
+          },
+          "median_document_retention": 0.0
+        }
+      }
+    }
+  }
+}

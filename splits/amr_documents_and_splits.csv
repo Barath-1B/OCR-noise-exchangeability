@@ -1,0 +1,63 @@
+document_id,contributor,contributor_split,pages,real_trocr_cer,in_common_47,matched_uniform-naive,matched_uniform-fitted,matched_clustered-naive,matched_clustered-fitted,exclusion_reason
+AMR_001,C01,train,1,1.083832,False,False,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_002,C01,train,3,0.559055,True,True,True,True,True,
+AMR_003,C01,train,1,1.519651,False,False,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_004,C01,train,1,0.727099,True,True,True,True,True,
+AMR_005,C02,train,1,1.409091,False,False,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_006,C02,train,1,0.661017,True,True,True,True,True,
+AMR_007,C02,train,1,1.179487,False,False,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_008,C02,train,1,0.941176,False,True,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_009,C02,train,1,0.22335,True,True,True,True,True,
+AMR_010,C02,train,1,0.368,True,True,True,True,True,
+AMR_011,C02,train,1,0.393701,True,True,True,True,True,
+AMR_012,C03,train,1,0.278226,True,True,True,True,True,
+AMR_013,C03,train,3,0.41786,True,True,True,True,True,
+AMR_014,C03,train,1,0.802469,False,True,True,True,False,just outside the 0.01 CER tolerance in at least one arm
+AMR_015,C03,train,1,0.686851,True,True,True,True,True,
+AMR_016,C04,held_out,1,0.455399,True,True,True,True,True,
+AMR_017,C04,held_out,1,0.704615,True,True,True,True,True,
+AMR_018,C04,held_out,5,0.289272,True,True,True,True,True,
+AMR_019,C04,held_out,1,0.71466,True,True,True,True,True,
+AMR_020,C05,train,1,0.704893,True,True,True,True,True,
+AMR_021,C05,train,1,0.567568,True,True,True,True,True,
+AMR_022,C05,train,1,0.665635,True,True,True,True,True,
+AMR_023,C05,train,1,0.799363,True,True,True,True,True,
+AMR_024,C06,train,1,0.591906,True,True,True,True,True,
+AMR_025,C06,train,1,0.593614,True,True,True,True,True,
+AMR_026,C06,train,1,0.592593,True,True,True,True,True,
+AMR_027,C06,train,1,0.613872,True,True,True,True,True,
+AMR_028,C07,train,1,0.295573,True,True,True,True,True,
+AMR_029,C07,train,1,0.340974,True,True,True,True,True,
+AMR_030,C07,train,1,0.722892,True,True,True,True,True,
+AMR_031,C07,train,1,0.413943,True,True,True,True,True,
+AMR_032,C07,train,1,0.571429,True,True,True,True,True,
+AMR_033,C08,held_out,1,0.42246,True,True,True,True,True,
+AMR_034,C08,held_out,1,0.801282,True,True,True,True,True,
+AMR_035,C08,held_out,1,0.482323,True,True,True,True,True,
+AMR_036,C08,held_out,1,0.771429,True,True,True,True,True,
+AMR_037,C09,train,1,0.334369,True,True,True,True,True,
+AMR_038,C09,train,1,0.764444,True,True,True,True,True,
+AMR_039,C09,train,1,0.685897,True,True,True,True,True,
+AMR_040,C09,train,1,0.368715,True,True,True,True,True,
+AMR_041,C10,train,1,0.333169,True,True,True,True,True,
+AMR_042,C10,train,1,0.891253,False,True,True,False,False,just outside the 0.01 CER tolerance in at least one arm
+AMR_043,C10,train,1,0.860058,False,True,True,False,False,just outside the 0.01 CER tolerance in at least one arm
+AMR_044,C10,train,1,0.818505,False,True,True,False,False,just outside the 0.01 CER tolerance in at least one arm
+AMR_045,C11,held_out,3,0.367209,True,True,True,True,True,
+AMR_046,C11,held_out,1,0.833898,False,True,True,False,False,just outside the 0.01 CER tolerance in at least one arm
+AMR_047,C11,held_out,1,0.589905,True,True,True,True,True,
+AMR_048,C11,held_out,1,0.505535,True,True,True,True,True,
+AMR_049,C11,held_out,1,0.488462,True,True,True,True,True,
+AMR_050,C12,held_out,1,0.72962,True,True,True,True,True,
+AMR_051,C12,held_out,1,0.718078,True,True,True,True,True,
+AMR_052,C13,held_out,3,0.508274,True,True,True,True,True,
+AMR_053,C13,held_out,1,0.558704,True,True,True,True,True,
+AMR_054,C13,held_out,1,0.344743,True,True,True,True,True,
+AMR_055,C13,held_out,1,0.416129,True,True,True,True,True,
+AMR_056,C14,train,1,0.92,False,True,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_057,C14,train,1,0.786072,True,True,True,True,True,
+AMR_058,C14,train,1,0.920103,False,True,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_059,C14,train,1,0.85078,False,True,True,False,False,just outside the 0.01 CER tolerance in at least one arm
+AMR_060,C15,train,1,1.004016,False,False,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_061,C15,train,1,1.029316,False,False,False,False,False,real CER > 0.90: above the highest CER any arm reached
+AMR_062,C15,train,1,0.651685,True,True,True,True,True,

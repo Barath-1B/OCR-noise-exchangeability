@@ -1,0 +1,10 @@
+{
+  "rule": "random.Random(20260906).sample(sorted(templates), 3) held out; the rest train. Pinned by tests/test_replication.py::test_template_split_file_matches_the_seeded_rule",
+  "seed": 20260906,
+  "templates": ["1", "2", "3", "4", "5", "6", "7", "8"],
+  "train": ["1", "2", "5", "7", "8"],
+  "held_out": ["3", "4", "6"],
+  "documents_per_template": 7,
+  "held_out_documents": {"clinocr_normal": 21, "clinocr_handwriting": 21, "clinocr_poor_cer_at_most_0.80": 17},
+  "note": "3 held-out template clusters: percentile cluster-bootstrap coverage is unreliable; held-out results are reported, not decisive"
+}

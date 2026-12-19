@@ -1,0 +1,98 @@
+{
+  "run_status": "complete",
+  "created_at_utc": "2026-09-06T18:31:40.790310+00:00",
+  "normalization": "Unicode NFKC, casefold, non-word characters to spaces, whitespace collapse",
+  "metrics": {
+    "cer": "total character Levenshtein edits / total normalized reference characters",
+    "wer": "total word-token Levenshtein edits / total normalized reference words",
+    "confidence_interval": "95% percentile interval from 10000 document-level bootstrap resamples; seed 20260906"
+  },
+  "conditions_are_not_a_controlled_engine_comparison": true,
+  "conditions": {
+    "handwritten_clinical": {
+      "dataset": "African Medical Records",
+      "dataset_repository": "Nigeria-Health-data-OCR-pipeline/African-Medical-Records",
+      "dataset_revision": "fa27d29dae4128ac45f035fd580928c84bec4e98",
+      "license": "CC-BY-4.0",
+      "provenance": "volunteer-produced/synthesized clinical content, handwritten by contributors",
+      "contributors": 15,
+      "engine": "tesseract v5.5.0.20241111 whole-page baseline floor, no line segmentation",
+      "handwritten_engine": "tesseract",
+      "model_source": null,
+      "generation": null,
+      "documents": 62,
+      "pages": 74,
+      "reference_characters": 39565,
+      "reference_words": 7084,
+      "corpus_cer": 0.6717553393150512,
+      "corpus_cer_document_bootstrap_95ci": [
+        0.6357331873478861,
+        0.7108987630089543
+      ],
+      "corpus_wer": 1.0108695652173914,
+      "corpus_wer_document_bootstrap_95ci": [
+        0.9749712533551366,
+        1.0595492988763213
+      ],
+      "median_document_cer": 0.7158385093167702,
+      "median_document_wer": 0.9783255086071987,
+      "exact_match_documents": 0,
+      "total_elapsed_seconds": 151.763962200057
+    },
+    "printed_clinical_synthetic": {
+      "dataset": "ClinOCR-Bench normal-quality test split",
+      "dataset_repository": "ClinOCR-Bench/ClinOCR-Bench",
+      "dataset_revision": "cb7c0c48a4f3d1c9054fb6548ccef84768983472",
+      "license": "MIT",
+      "provenance": "synthetic clinical content rendered as document images",
+      "templates": 8,
+      "engine": "tesseract v5.5.0.20241111",
+      "psm": 6,
+      "documents": 56,
+      "pages": 56,
+      "reference_characters": 90114,
+      "reference_words": 14394,
+      "corpus_cer": 0.08945335907850056,
+      "corpus_cer_document_bootstrap_95ci": [
+        0.07623405456854981,
+        0.10289740495403804
+      ],
+      "corpus_wer": 0.11643740447408643,
+      "corpus_wer_document_bootstrap_95ci": [
+        0.10100112508242996,
+        0.13248168285099596
+      ],
+      "median_document_cer": 0.08110676271530193,
+      "median_document_wer": 0.1066017316017316,
+      "exact_match_documents": 0,
+      "total_elapsed_seconds": 114.18303960001504
+    },
+    "printed_document_real": {
+      "dataset": "FUNSD official test split",
+      "dataset_source": "https://guillaumejaume.github.io/FUNSD/",
+      "license": "research, education, and non-commercial use",
+      "provenance": "real noisy scanned forms; content is not clinical",
+      "engine": "tesseract v5.5.0.20241111",
+      "psm": 6,
+      "ground_truth_order": "annotation fields sorted by top then left bounding-box coordinate",
+      "documents": 50,
+      "pages": 50,
+      "reference_characters": 50370,
+      "reference_words": 8726,
+      "corpus_cer": 0.36605122096486004,
+      "corpus_cer_document_bootstrap_95ci": [
+        0.3196334980226685,
+        0.41183518859180956
+      ],
+      "corpus_wer": 0.5789594315837726,
+      "corpus_wer_document_bootstrap_95ci": [
+        0.5290939306462067,
+        0.6258885928532609
+      ],
+      "median_document_cer": 0.35354709450493904,
+      "median_document_wer": 0.5613989970425614,
+      "exact_match_documents": 0,
+      "total_elapsed_seconds": 46.89947129999928
+    }
+  }
+}

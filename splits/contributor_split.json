@@ -1,0 +1,23 @@
+{
+  "rule": "contributors ordered by (-documents, name); every 3rd held out. Deterministic, no RNG.",
+  "train": [
+    "C01",
+    "C02",
+    "C03",
+    "C05",
+    "C06",
+    "C07",
+    "C09",
+    "C10",
+    "C14",
+    "C15"
+  ],
+  "held_out": [
+    "C04",
+    "C08",
+    "C11",
+    "C12",
+    "C13"
+  ],
+  "note": "Contributor codes replace names; map them through document_id and the dataset metadata. The rule is applied to the original names."
+}

@@ -1,0 +1,416 @@
+{
+  "study": "error_structure",
+  "condition": "handwritten_clinical",
+  "split_rule": "contributors ordered by (-documents, name); every 3rd held out. Deterministic, no RNG.",
+  "contributor_split": {
+    "train": [
+      "C01",
+      "C02",
+      "C03",
+      "C05",
+      "C06",
+      "C07",
+      "C09",
+      "C10",
+      "C14",
+      "C15"
+    ],
+    "held_out": [
+      "C04",
+      "C08",
+      "C11",
+      "C12",
+      "C13"
+    ],
+    "documents_train": 43,
+    "documents_held_out": 19
+  },
+  "token_frequency_fitted_on": "train",
+  "baseline": "P(damaged) = 1 - (1 - p)**L at p = the document's damaged-position rate. Closed form; no RNG. Excess over this curve, not the observed rate, is what supports a selectivity claim.",
+  "alignment_ambiguity_probe": "Both strings reversed and re-aligned. Identical optimal distance (asserted), opposite tie-breaking. The reported total variation is how much of the operation mix is an artifact of tie-breaking.",
+  "corpus": {
+    "documents": 62,
+    "reference_characters": 39565,
+    "edits": 21965,
+    "corpus_cer": 0.5551623910021484,
+    "damaged_positions": 15605,
+    "operation_counts": {
+      "replace": 6955,
+      "delete": 8650,
+      "insert": 6360
+    },
+    "operation_mix": {
+      "replace": 0.31664010926473934,
+      "delete": 0.39380833143637606,
+      "insert": 0.2895515592988846
+    },
+    "runs": {
+      "count": 4564,
+      "mean": 3.4191498685363717,
+      "median": 2.0,
+      "max": 228,
+      "fraction_at_least_3": 0.4233128834355828,
+      "histogram": {
+        "1": 1641,
+        "2": 991,
+        "3": 606,
+        "4": 413,
+        "5": 257,
+        "6": 140,
+        "7": 135,
+        "8": 75,
+        "9": 57,
+        "10": 52,
+        "11": 31,
+        "12": 31,
+        "13": 27,
+        "14": 16,
+        "15": 13,
+        "16": 10,
+        "17": 13,
+        "18": 3,
+        "19": 6,
+        "20": 4,
+        "21": 3,
+        "22": 2,
+        "23": 1,
+        "24": 2,
+        "25": 6,
+        "26": 2,
+        "27": 2,
+        "28": 1,
+        "29": 4,
+        "30": 1,
+        "31": 1,
+        "32": 2,
+        "33": 1,
+        "34": 1,
+        "35": 3,
+        "36": 2,
+        "37": 1,
+        "38": 1,
+        "39": 1,
+        "44": 1,
+        "49": 1,
+        "76": 1,
+        "104": 1,
+        "135": 1,
+        "228": 1
+      }
+    },
+    "selectivity_by_length": {
+      "1-3": {
+        "tokens": 3116,
+        "observed_damage_rate": 0.5927471116816432,
+        "uniform_baseline": 0.5988518739806145,
+        "excess_over_baseline": -0.006104762298971278
+      },
+      "11+": {
+        "tokens": 325,
+        "observed_damage_rate": 0.72,
+        "uniform_baseline": 0.9283435297579237,
+        "excess_over_baseline": -0.2083435297579237
+      },
+      "4-6": {
+        "tokens": 2210,
+        "observed_damage_rate": 0.6235294117647059,
+        "uniform_baseline": 0.7902226966055346,
+        "excess_over_baseline": -0.16669328484082868
+      },
+      "7-10": {
+        "tokens": 1433,
+        "observed_damage_rate": 0.5952547103977669,
+        "uniform_baseline": 0.8677405446070676,
+        "excess_over_baseline": -0.2724858342093007
+      }
+    },
+    "selectivity_by_frequency": {
+      "1-1": {
+        "tokens": 1029,
+        "observed_damage_rate": 0.7016520894071915,
+        "uniform_baseline": 0.8347037636204075,
+        "excess_over_baseline": -0.13305167421321606
+      },
+      "2-5": {
+        "tokens": 1919,
+        "observed_damage_rate": 0.6159458051068265,
+        "uniform_baseline": 0.7877259959531558,
+        "excess_over_baseline": -0.17178019084632934
+      },
+      "21+": {
+        "tokens": 1666,
+        "observed_damage_rate": 0.5012004801920769,
+        "uniform_baseline": 0.596827621330094,
+        "excess_over_baseline": -0.09562714113801718
+      },
+      "6-20": {
+        "tokens": 1999,
+        "observed_damage_rate": 0.6308154077038519,
+        "uniform_baseline": 0.7086572017153263,
+        "excess_over_baseline": -0.0778417940114744
+      }
+    },
+    "unseen_tokens": {
+      "tokens": 471,
+      "observed_damage_rate": 0.6624203821656051,
+      "uniform_baseline": 0.7985594990460714,
+      "note": "reference tokens absent from the training-contributor vocabulary"
+    },
+    "alignment_ambiguity": {
+      "mean_mix_total_variation": 0.017725740970094345,
+      "max_mix_total_variation": 0.11199999999999999,
+      "mean_run_forward": 3.727411755349934,
+      "mean_run_reversed": 3.7339017707181212
+    }
+  },
+  "train": {
+    "documents": 43,
+    "reference_characters": 25044,
+    "edits": 14930,
+    "corpus_cer": 0.5961507746366396,
+    "damaged_positions": 10277,
+    "operation_counts": {
+      "replace": 4419,
+      "delete": 5858,
+      "insert": 4653
+    },
+    "operation_mix": {
+      "replace": 0.2959812458137977,
+      "delete": 0.3923643670462157,
+      "insert": 0.3116543871399866
+    },
+    "runs": {
+      "count": 2905,
+      "mean": 3.5376936316695353,
+      "median": 2,
+      "max": 228,
+      "fraction_at_least_3": 0.41411359724612734,
+      "histogram": {
+        "1": 1066,
+        "2": 636,
+        "3": 389,
+        "4": 255,
+        "5": 132,
+        "6": 81,
+        "7": 84,
+        "8": 51,
+        "9": 36,
+        "10": 38,
+        "11": 20,
+        "12": 12,
+        "13": 15,
+        "14": 14,
+        "15": 11,
+        "16": 9,
+        "17": 11,
+        "18": 2,
+        "19": 5,
+        "20": 3,
+        "21": 3,
+        "22": 1,
+        "23": 1,
+        "24": 1,
+        "25": 6,
+        "26": 2,
+        "27": 1,
+        "28": 1,
+        "29": 2,
+        "30": 1,
+        "32": 1,
+        "33": 1,
+        "34": 1,
+        "35": 3,
+        "36": 2,
+        "37": 1,
+        "38": 1,
+        "44": 1,
+        "49": 1,
+        "76": 1,
+        "104": 1,
+        "135": 1,
+        "228": 1
+      }
+    },
+    "selectivity_by_length": {
+      "1-3": {
+        "tokens": 2018,
+        "observed_damage_rate": 0.6134786917740337,
+        "uniform_baseline": 0.6063245110978626,
+        "excess_over_baseline": 0.007154180676171129
+      },
+      "11+": {
+        "tokens": 199,
+        "observed_damage_rate": 0.7135678391959799,
+        "uniform_baseline": 0.9560199846482241,
+        "excess_over_baseline": -0.24245214545224425
+      },
+      "4-6": {
+        "tokens": 1343,
+        "observed_damage_rate": 0.6463142218912882,
+        "uniform_baseline": 0.8071031038496543,
+        "excess_over_baseline": -0.16078888195836616
+      },
+      "7-10": {
+        "tokens": 936,
+        "observed_damage_rate": 0.6079059829059829,
+        "uniform_baseline": 0.89805527228528,
+        "excess_over_baseline": -0.2901492893792972
+      }
+    },
+    "selectivity_by_frequency": {
+      "1-1": {
+        "tokens": 800,
+        "observed_damage_rate": 0.73,
+        "uniform_baseline": 0.8448692697936342,
+        "excess_over_baseline": -0.11486926979363421
+      },
+      "2-5": {
+        "tokens": 1351,
+        "observed_damage_rate": 0.6454478164322723,
+        "uniform_baseline": 0.8048908627109241,
+        "excess_over_baseline": -0.1594430462786518
+      },
+      "21+": {
+        "tokens": 1022,
+        "observed_damage_rate": 0.5117416829745597,
+        "uniform_baseline": 0.608174937713354,
+        "excess_over_baseline": -0.09643325473879427
+      },
+      "6-20": {
+        "tokens": 1323,
+        "observed_damage_rate": 0.6334089191232048,
+        "uniform_baseline": 0.7206895585556895,
+        "excess_over_baseline": -0.08728063943248465
+      }
+    },
+    "unseen_tokens": {
+      "tokens": 0,
+      "observed_damage_rate": 0.0,
+      "uniform_baseline": 0.0,
+      "note": "reference tokens absent from the training-contributor vocabulary"
+    },
+    "alignment_ambiguity": {
+      "mean_mix_total_variation": 0.013597899107169137,
+      "max_mix_total_variation": 0.07853403141361254,
+      "mean_run_forward": 4.031549293504124,
+      "mean_run_reversed": 4.085892492157925
+    }
+  },
+  "held_out": {
+    "documents": 19,
+    "reference_characters": 14521,
+    "edits": 7035,
+    "corpus_cer": 0.484470766476138,
+    "damaged_positions": 5328,
+    "operation_counts": {
+      "replace": 2536,
+      "delete": 2792,
+      "insert": 1707
+    },
+    "operation_mix": {
+      "replace": 0.3604832977967306,
+      "delete": 0.3968727789623312,
+      "insert": 0.24264392324093817
+    },
+    "runs": {
+      "count": 1659,
+      "mean": 3.2115732368896928,
+      "median": 2,
+      "max": 39,
+      "fraction_at_least_3": 0.4394213381555154,
+      "histogram": {
+        "1": 575,
+        "2": 355,
+        "3": 217,
+        "4": 158,
+        "5": 125,
+        "6": 59,
+        "7": 51,
+        "8": 24,
+        "9": 21,
+        "10": 14,
+        "11": 11,
+        "12": 19,
+        "13": 12,
+        "14": 2,
+        "15": 2,
+        "16": 1,
+        "17": 2,
+        "18": 1,
+        "19": 1,
+        "20": 1,
+        "22": 1,
+        "24": 1,
+        "27": 1,
+        "29": 2,
+        "31": 1,
+        "32": 1,
+        "39": 1
+      }
+    },
+    "selectivity_by_length": {
+      "1-3": {
+        "tokens": 1098,
+        "observed_damage_rate": 0.5546448087431693,
+        "uniform_baseline": 0.5851180108634864,
+        "excess_over_baseline": -0.03047320212031701
+      },
+      "11+": {
+        "tokens": 126,
+        "observed_damage_rate": 0.7301587301587301,
+        "uniform_baseline": 0.8846323033835601,
+        "excess_over_baseline": -0.15447357322483002
+      },
+      "4-6": {
+        "tokens": 867,
+        "observed_damage_rate": 0.5882352941176471,
+        "uniform_baseline": 0.7640746147960157,
+        "excess_over_baseline": -0.1758393206783686
+      },
+      "7-10": {
+        "tokens": 497,
+        "observed_damage_rate": 0.5714285714285714,
+        "uniform_baseline": 0.8106488240702334,
+        "excess_over_baseline": -0.23922025264166202
+      }
+    },
+    "selectivity_by_frequency": {
+      "1-1": {
+        "tokens": 229,
+        "observed_damage_rate": 0.6026200873362445,
+        "uniform_baseline": 0.7991910782990919,
+        "excess_over_baseline": -0.19657099096284736
+      },
+      "2-5": {
+        "tokens": 568,
+        "observed_damage_rate": 0.545774647887324,
+        "uniform_baseline": 0.746898997731774,
+        "excess_over_baseline": -0.20112434984445005
+      },
+      "21+": {
+        "tokens": 644,
+        "observed_damage_rate": 0.484472049689441,
+        "uniform_baseline": 0.5788199235914423,
+        "excess_over_baseline": -0.09434787390200128
+      },
+      "6-20": {
+        "tokens": 676,
+        "observed_damage_rate": 0.6257396449704142,
+        "uniform_baseline": 0.6851086690233137,
+        "excess_over_baseline": -0.059369024052899455
+      }
+    },
+    "unseen_tokens": {
+      "tokens": 471,
+      "observed_damage_rate": 0.6624203821656051,
+      "uniform_baseline": 0.7985594990460714,
+      "note": "reference tokens absent from the training-contributor vocabulary"
+    },
+    "alignment_ambiguity": {
+      "mean_mix_total_variation": 0.02706769887039876,
+      "max_mix_total_variation": 0.11199999999999999,
+      "mean_run_forward": 3.039100484790452,
+      "mean_run_reversed": 2.9372911906175116
+    }
+  }
+}
