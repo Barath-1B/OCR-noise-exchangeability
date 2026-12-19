@@ -1,54 +1,99 @@
-# On the Non-Exchangeability of Synthetic and Real OCR Noise
+# Synthetic vs. Real OCR Noise in Clinical Entity Extraction
 
-Code and result tables for the paper *On the Non-Exchangeability of Synthetic and Real OCR Noise: A Matched-Error-Rate Study of Clinical Entity Extraction*.
+![Conference](https://img.shields.io/badge/CARES_2027-accepted-1F6FB2)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.13-EE4C2C?logo=pytorch&logoColor=white)
+![Transformers](https://img.shields.io/badge/Transformers-4.44-FFD21E)
+![Tesseract](https://img.shields.io/badge/Tesseract-5.5-5A5A5A)
 
-The study asks whether synthetic character noise, calibrated to the same character error rate (CER) as real OCR, has the same effect on clinical entity extraction. On 47 handwritten documents that all four simulators could match, real OCR (TrOCR) kept 15.8% of the reference mentions and the simulators kept 6.5–7.7%.
+**Can synthetic noise stand in for real OCR errors if the error rate is the same? For TrOCR on handwritten clinical records, we find that it cannot.**
+
+Code and result tables for the paper:
+
+> **On the Non-Exchangeability of Synthetic and Real OCR Noise: A Matched-Error-Rate Study of Clinical Entity Extraction**\
+> Barath M, Kethan Sai Vuppalapati, Aman Alok, Suresh Kumar\
+> Sri Ramachandra Institute of Higher Education and Research\
+> CARES 2027 (accepted)
 
 ## Contents
 
-| Path | What it holds |
-|---|---|
-| `src/` | OCR engines, text normalisation, entity extraction, the four noise generators, run records |
-| `scripts/` | The pipeline, the bootstrap analysis, the replications and the independent verification scripts |
-| `posthoc_analyses/` | Excluded documents, CER without off-page text, gap by CER band, gold-subset scorer |
-| `configs/` | Settings behind the primary result |
-| `splits/` | Document IDs, training and held-out contributors (coded C01–C15), and which documents each arm matched |
-| `results/` | Numeric result tables and the two rule files |
-| `tests/` | Unit tests |
+- [Overview](#overview)
+- [Key findings](#key-findings)
+- [Repository structure](#repository-structure)
+- [Installation](#installation)
+- [Data and models](#data-and-models)
+- [Reproducing the primary result](#reproducing-the-primary-result)
+- [Results map](#results-map)
+- [Pre-specified and post hoc analyses](#pre-specified-and-post-hoc-analyses)
+- [Citation](#citation)
+- [Contact](#contact)
 
-## Setup
+## Overview
 
-Python 3.12 and Tesseract 5.5 are needed.
+Robustness studies often replace real OCR errors with synthetic character noise tuned to the same character error rate (CER). This repository tests whether that substitution preserves downstream clinical entity extraction.
+
+Four text-level simulators (uniform or clustered damage; naive or fitted edit mix) are calibrated to the real TrOCR CER of each handwritten document and passed through the same transformer extractor as the real OCR output.
+
+```mermaid
+flowchart LR
+    A[Handwritten page] --> B[TrOCR] --> C[Real OCR text]
+    D[Reference transcript] --> E[Four noise simulators] --> F[Simulated text]
+    C -- match CER per document --> E
+    C --> G[Same entity extractor]
+    F --> G
+    G --> H[Compare entity retention]
+```
+
+## Key findings
+
+On the 47 documents that all four simulators could match (15 contributors):
+
+- **Synthetic noise is too harsh.** Real OCR keeps 15.8% of the reference entities, and the simulators keep only 6.5–7.7% at the same CER.
+- **The gap is consistent.** All four pooled 95% contributor-clustered bootstrap intervals exclude zero. On the five held-out contributors, the intervals for the two clustered simulators include zero.
+- **Better simulators help only a little.** Clustering the errors narrows the gap by about one percentage point, and the edit mix matters less.
+- **The engine matters.** The gap was not found for Tesseract on the same handwriting, where engine and error rate are confounded.
+
+The findings apply to TrOCR on handwriting at a high error rate (CER 55.5%).
+
+## Repository structure
 
 ```
+src/               OCR wrappers, text normalisation, entity extraction, noise generators
+scripts/           Pipeline, calibration, bootstrap analysis, replications, verification
+posthoc_analyses/  Excluded documents, off-page CER adjustment, CER bands, gold-subset scoring
+configs/           Settings behind the primary result
+splits/            Document IDs and the training / held-out contributor split (C01–C15)
+results/           Numeric result tables and the replication / diagnostic rule files
+tests/             Unit tests
+```
+
+## Installation
+
+Requires Python 3.12 and Tesseract 5.5.
+
+```bash
+git clone https://github.com/Barath-1B/OCR-noise-exchangeability.git
+cd OCR-noise-exchangeability
 pip install -r requirements.txt
 ```
 
 ## Data and models
 
-No dataset text, images, OCR output or model weights are included. Get them from their sources and follow each licence.
+No dataset content, OCR output or model weights are distributed. Download them from their sources.
 
-| Resource | Source | Put it in |
+| Resource | Source | Location |
 |---|---|---|
-| African Medical Records (AMR), CC-BY-4.0 | Hugging Face dataset `Nigeria-Health-data-OCR-pipeline/African-Medical-Records`, revision `fa27d29dae4128ac45f035fd580928c84bec4e98` | `data/ocr_benchmarks/african_medical_records/` |
-| ClinOCR-Bench, MIT | Hugging Face dataset `ClinOCR-Bench/ClinOCR-Bench`, revision `cb7c0c48a4f3d1c9054fb6548ccef84768983472` | `data/ocr_benchmarks/clinocr_bench/` |
-| FUNSD test split, non-commercial research and education use | <https://guillaumejaume.github.io/FUNSD/> | `data/ocr_benchmarks/funsd/testing_data/` |
-| TrOCR | `microsoft/trocr-large-handwritten`, revision `e68501f437cd2587ae5d68ee457964cac824ddee` | local folder, passed as `--trocr-model` |
-| Main extractor | `d4data/biomedical-ner-all`, revision `015a4050c9ac99722e61c547aa9b4282bcbedc7f` | Hugging Face cache |
-| Second extractor | `samrawal/bert-base-uncased_clinical-ner`, revision `5db48a44e7e04d9b0e95b8209c0e4b0f4c29cc6d` | Hugging Face cache |
+| African Medical Records (AMR) | HF dataset `Nigeria-Health-data-OCR-pipeline/African-Medical-Records` @ `fa27d29dae4128ac45f035fd580928c84bec4e98` | `data/ocr_benchmarks/african_medical_records/` |
+| ClinOCR-Bench | HF dataset `ClinOCR-Bench/ClinOCR-Bench` @ `cb7c0c48a4f3d1c9054fb6548ccef84768983472` | `data/ocr_benchmarks/clinocr_bench/` |
+| FUNSD (test split) | https://guillaumejaume.github.io/FUNSD/ | `data/ocr_benchmarks/funsd/testing_data/` |
+| TrOCR | `microsoft/trocr-large-handwritten` @ `e68501f437cd2587ae5d68ee457964cac824ddee` | passed via `--trocr-model` |
+| Main extractor | `d4data/biomedical-ner-all` @ `015a4050c9ac99722e61c547aa9b4282bcbedc7f` | Hugging Face cache |
+| Second extractor | `samrawal/bert-base-uncased_clinical-ner` @ `5db48a44e7e04d9b0e95b8209c0e4b0f4c29cc6d` | Hugging Face cache |
 
-Example:
+## Reproducing the primary result
 
-```
-huggingface-cli download Nigeria-Health-data-OCR-pipeline/African-Medical-Records --repo-type dataset --revision fa27d29dae4128ac45f035fd580928c84bec4e98 --local-dir data/ocr_benchmarks/african_medical_records
-```
-
-The dictionary-based extractor also needs a drug-term mapping based on SNOMED CT (`data/snomed_mapping.csv`). It is not included. The commands below do not use it, because they select the transformer extractor.
-
-## Run the primary analysis
-
-```
-python scripts/run_real_ocr_benchmark.py --trocr-model <TrOCR folder> --tesseract-exe <path to tesseract>
+```bash
+python scripts/run_real_ocr_benchmark.py --trocr-model <path> --tesseract-exe <path>
 python scripts/analyze_error_structure.py
 python scripts/run_simulator_calibration.py --match-real --output-dir results/simulator_calibration_matched
 python scripts/build_simulated_corpora.py --calibration-dir results/simulator_calibration_matched --output-dir results/simulated_corpora_matched
@@ -56,32 +101,42 @@ python scripts/run_ocr_propagation.py --benchmark-dir results/simulated_corpora_
 python scripts/analyze_exchangeability.py --propagation-dir results/simulator_propagation_matched --calibration-dir results/simulator_calibration_matched --output-dir results/exchangeability_matched
 ```
 
-These steps write to `results/`. Where a script will not replace an existing table, use a new output folder or its `--overwrite` option. The analysis steps need the per-document files written by the earlier steps, which are not distributed because they contain document text.
+Replications are run with `scripts/run_replication_overnight.sh` (use a separate clone; it commits finished stages locally). "W14" in file names refers to the replication and diagnostic stage.
 
-The replications are driven by `scripts/run_replication_overnight.sh`. It expects a clean git checkout and commits each finished stage locally, so run it in a separate clone. In file names and comments, "W14" is the project's label for the replications and their diagnostics.
+Run the tests with:
 
-Tests:
-
-```
+```bash
 python -m pytest tests
 ```
 
-## Where the paper's numbers are
+## Results map
 
 | Paper | File |
 |---|---|
-| Table 4 and the error profile | `results/error_structure/summary.json` |
-| Table 5 and the gaps behind Table 6 | `results/exchangeability_matched/gaps.csv` |
-| Replications (Section 4.6) | `results/replication/replication_table.csv` and the `gaps.csv` files below it |
-| Off-page text adjustment and CER bands (Section 4.5) | `results/posthoc/offpage_cer/`, `results/posthoc/cer_bands/` |
-| Excluded documents (Section 4.7) | `results/posthoc/excluded_documents/` |
+| Table 4, error profile | `results/error_structure/summary.json` |
+| Tables 5–6 | `results/exchangeability_matched/gaps.csv` |
+| Replications (Sec. 4.6) | `results/replication/replication_table.csv` |
+| Off-page CER and CER bands (Sec. 4.5) | `results/posthoc/offpage_cer/`, `results/posthoc/cer_bands/` |
+| Excluded documents (Sec. 4.7) | `results/posthoc/excluded_documents/` |
 
-The gold subset (10 documents, 232 mentions) has model-assisted labels verified by one author. The annotation files contain document text and are not included.
+## Pre-specified and post hoc analyses
 
-## Analyses fixed in advance
+The replication decision rule (`results/replication/DECISION_RULE.md`, 12 Nov 2026) and diagnostic rules (`results/diagnostics/DIAGNOSTIC_RULES.md`, 13 Nov 2026) were fixed before those analyses were run. The primary analysis was not pre-registered. Everything in `posthoc_analyses/` is post hoc. The gold subset (10 documents, 232 mentions; model-assisted labels verified by one author) is not distributed because it contains document text.
 
-The replication decision rule (`results/replication/DECISION_RULE.md`, written 12 Nov 2026) and diagnostic rules (`results/diagnostics/DIAGNOSTIC_RULES.md`, 13 Nov 2026) were fixed before those analyses were run; the primary analysis was not pre-registered. The dates come from the authors' local version history, and the rules were not deposited in a public registry. The diagnostic rules were written after the replication results were known, as that file states. Everything in `posthoc_analyses/` is post hoc.
+## Citation
 
-## Licence
+The paper has been accepted and is not yet published. Until the DOI is available, please cite it as:
 
-Datasets and models keep their own licences.
+```bibtex
+@inproceedings{barath2027nonexchangeability,
+  title     = {On the Non-Exchangeability of Synthetic and Real {OCR} Noise: A Matched-Error-Rate Study of Clinical Entity Extraction},
+  author    = {Barath M and Vuppalapati, Kethan Sai and Alok, Aman and Kumar, Suresh},
+  booktitle = {CARES 2027},
+  year      = {2027},
+  note      = {Accepted, to appear}
+}
+```
+
+## Contact
+
+For questions or problems, please [open an issue](https://github.com/Barath-1B/OCR-noise-exchangeability/issues).
